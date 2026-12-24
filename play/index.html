@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Counterpoint</title>
+<meta name="description" content="A first-person duelling game where your spells are real chords.">
+<meta name="theme-color" content="#4a1a24">
+<link rel="canonical" href="https://nikkoong.github.io/counterpoint/play/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="menu">
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<div id="hud" class="play">
+  <div class="life" id="lifeP"><b>You</b><div class="hp"><i></i><s></s></div><small></small></div>
+  <div id="accord" title="Duet bar"><div class="track"><i></i></div><small>Duet</small></div>
+  <div class="life foe" id="lifeR"><b></b><div class="hp"><i></i><s></s></div><small></small></div>
+  <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button>
+</div>
+<div id="orbn" class="play"></div>
+<div id="callout" class="play" aria-live="polite"></div>
+<div id="lesson" class="play"></div>
+<div id="count" class="play"></div>
+
+<div id="panel" class="play">
+  <div id="tell" aria-live="off"></div>
+  <div id="coach" aria-live="polite"></div>
+  <div id="chips"></div>
+  <div id="wood"></div>
+  <canvas id="ribbon"></canvas>
+  <svg id="lattice" role="application" aria-label="Note lattice"></svg>
+  <button id="shield" aria-label="Raise your shield"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="rg" r="44"/><path class="bd" d="M0-40 34-28V2C34 24 17 36 0 44-17 36-34 24-34 2V-28Z"/><path class="em" d="M0-27 22-19V1C22 15 11 24 0 30Z"/></svg><b>Shield</b></button>
+  <button id="shift" class="corner" aria-label="Modeshift"><b>Shift</b><small></small></button>
+  <button id="solo" class="play" aria-label="Solo"><b>Solo</b></button>
+  <button id="step" class="corner" aria-label="Step aside"><b>Step</b><small>dodge</small></button>
+</div>
+
+<div id="plate"></div>
+<div id="roadui">
+  <div id="goalB"><b id="goal"></b><div id="track"></div></div>
+  <div id="purse"><i></i><span id="shards">0</span></div>
+  <button id="bagB" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+  <div id="stick"><i></i></div>
+  <button id="act"></button>
+  <div id="ask"></div>
+</div>
+<div id="place"></div>
+<div id="tip" aria-live="polite"></div>
+
+<main id="screens">
+  <section id="title" class="show">
+    <h1>Counterpoint</h1>
+    <p>Once there was a song that told the day when to end, and now its ending is lost, and the sun will not go down. Take your lute along the five roads, win back the verses, and sing the world to sleep.</p>
+    <div class="acts"></div>
+    <small id="load">Tuning the strings…</small>
+  </section>
+  <section id="sheet"></section>
+</main>
+<div id="talk" aria-live="polite"><b></b><p></p><button>Next</button></div>
+<div id="iris"></div>
+
+<script src="lib/three-0.160.0.min.js"></script>
+<script src="js/theory.js"></script>
+<script src="js/spells.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/duel.js"></script>
+<script src="js/rival.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/bards.js"></script>
+<script src="js/creatures.js"></script>
+<script src="js/post.js"></script>
+<script src="js/world.js"></script>
+<script src="js/road.js"></script>
+<script src="js/lattice.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/basics.js"></script>
+<script src="js/trials.js"></script>
+<script src="js/story.js"></script>
+<script src="js/journey.js"></script>
+<script src="js/dev.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

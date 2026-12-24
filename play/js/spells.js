@@ -1,0 +1,73 @@
+// The grimoire: every spell, its real name in music theory, and how to demonstrate it.
+// demo entries are [beat, [degrees], shift?]. Used by the grimoire screen and the discovery log.
+{
+const CP = globalThis.CP;
+CP.SPELLS = [
+  { g: 'Cadences', list: [
+    { id: 'authentic', name: 'Homecoming', th: 'Authentic cadence', r: 'V → I', fx: 'Throws all the shared tension at your rival.',
+      why: 'V holds the leading tone, one semitone below home. The ear wants it to resolve, so it lands hard.', demo: [[0, [5, 7, 2]], [2, [1, 3, 5]]] },
+    { id: 'full', name: 'Threefold Homecoming', th: 'Full cadence', r: 'IV → V → I', fx: 'A release worth a fifth more.',
+      why: 'You leave home, get further away, then come back. A great deal of Western music is built on these three chords.', demo: [[0, [4, 6, 1]], [1, [5, 7, 2]], [2, [1, 3, 5]]] },
+    { id: 'turnaround', name: 'The Turnaround', th: 'Two-five-one', r: 'ii → V → I', fx: 'A release worth a third more.',
+      why: 'Each root falls a fifth to the next. Jazz is built on this chain.', demo: [[0, [2, 4, 6]], [1, [5, 7, 2]], [2, [1, 3, 5]]] },
+    { id: 'plagal', name: 'Amen', th: 'Plagal cadence', r: 'IV → I', fx: 'Turns the tension into healing and clears curses.',
+      why: 'It has no leading tone, so it settles gently. It is the Amen at the end of a hymn.', demo: [[0, [4, 6, 1]], [2, [1, 3, 5]]] },
+    { id: 'deceptive', name: 'The Lie', th: 'Deceptive cadence', r: 'V → vi', fx: 'Slips part of the tension past any ward and keeps the rest.',
+      why: 'vi shares two notes with I, so the ear is fooled for a moment.', demo: [[0, [5, 7, 2]], [2, [6, 1, 3]]] },
+    { id: 'picardy', name: 'Picardy Dawn', th: 'Picardy third', r: 'Dominant → major I, in a minor key', fx: 'Releases and heals at once. Needs Modeshift.',
+      why: 'Raising one note a semitone turns a minor ending into a major one.', demo: [[0, [5, 7, 2]], [2, [1, 3, 5], 1]] },
+  ] },
+  { g: 'Progressions', list: [
+    { id: 'storm', name: 'Four-Chord Storm', th: 'Axis progression', r: 'I → V → vi → IV', fx: 'A storm that hits on its own and lifts the Duet bar.',
+      why: 'Hundreds of pop songs run on this loop. It never fully lands, so it can circle for ever.', demo: [[0, [1, 3, 5]], [1, [5, 7, 2]], [2, [6, 1, 3]], [3, [4, 6, 1]]] },
+    { id: 'doowop', name: 'Lantern Waltz', th: 'Fifties progression', r: 'I → vi → IV → V', fx: 'Nearly doubles the tension V adds.',
+      why: 'It walks down in thirds, then stops on the dominant and waits.', demo: [[0, [1, 3, 5]], [1, [6, 1, 3]], [2, [4, 6, 1]], [3, [5, 7, 2]]] },
+    { id: 'andalusian', name: 'Andalusian Fire', th: 'Andalusian cadence', r: 'i → VII → VI → V, or iv → III → ♭II → I in Phrygian', fx: 'A burning descent. Needs Modeshift for one chord.',
+      why: 'Four roots stepping down, as you hear all over flamenco.', demo: [[0, [1, 3, 5]], [1, [7, 2, 4], 1], [2, [6, 1, 3]], [3, [5, 7, 2]]], mode: 'harmonic' },
+    { id: 'vamp', name: 'Endless Vamp', th: 'Dorian vamp', r: 'i → IV → i → IV, in Dorian', fx: 'Fills your groove and strikes.',
+      why: 'Dorian raises the sixth, so IV turns major. Two chords can hold a groove all night.', demo: [[0, [1, 3, 5]], [1, [4, 6, 1]], [2, [1, 3, 5]], [3, [4, 6, 1]]], mode: 'dorian' },
+    { id: 'circle', name: 'Falling Fifths', th: 'Circle of fifths', r: 'Any run of roots falling by fifths', fx: 'Each step adds power to the next chord.',
+      why: 'A root that falls a fifth makes the strongest move a chord can. iii, vi, ii, V, I does it four times in a row.', demo: [[0, [3, 5, 7]], [1, [6, 1, 3]], [2, [2, 4, 6]], [3, [5, 7, 2]], [4, [1, 3, 5]]] },
+  ] },
+  { g: 'Melody', list: [
+    { id: 'arp', name: 'Shardfall', th: 'Arpeggio', r: 'Any triad, one note at a time from its root', fx: 'Counts as the chord, and throws three bolts.',
+      why: 'A chord is still a chord when its notes arrive one by one.', demo: [[0, [1]], [.5, [3]], [1, [5]]] },
+    { id: 'gale', name: 'Gale Run', th: 'Rising scale', r: '1 2 3 4 5', fx: 'Hits, and knocks the next move out of your rival’s hands.',
+      why: 'Stepwise motion builds momentum because each note leans into the next.', demo: [[0, [1]], [.5, [2]], [1, [3]], [1.5, [4]], [2, [5]]] },
+    { id: 'lament', name: 'Lament', th: 'Descending tetrachord', r: '1 7 6 5', fx: 'A curse that bites on every beat for two bars.',
+      why: 'Four steps down from home to the fifth. Composers have used it for grief since the 1600s.', demo: [[0, [1]], [.5, [7]], [1, [6]], [1.5, [5]]] },
+    { id: 'turn', name: 'Gilded Turn', th: 'Gruppetto', r: '2 1 7 1', fx: 'A ward and a jump in groove.',
+      why: 'An ornament that circles its note from above and below.', demo: [[0, [2]], [.5, [1]], [1, [7]], [1.5, [1]]] },
+    { id: 'enclosure', name: 'Hunter’s Mark', th: 'Enclosure', r: '4 2 3', fx: 'Your next release hits a third harder.',
+      why: 'Surround the target note before you play it. Bebop players live on this.', demo: [[0, [4]], [.5, [2]], [1, [3]]] },
+    { id: 'echo', name: 'Echo', th: 'Imitation', r: 'Repeat your rival’s call', fx: 'A strong ward, and the Duet bar leaps.',
+      why: 'Canons and fugues are one voice answering another with the same tune.', demo: null },
+    { id: 'retro', name: 'Mirror Speech', th: 'Retrograde', r: 'Play your rival’s call backwards', fx: 'Hurls the call back as an attack.',
+      why: 'Bach and Schoenberg both hid melodies by reversing them.', demo: null },
+  ] },
+  { g: 'Intervals and colour', list: [
+    { id: 'fifth', name: 'Ward', th: 'Perfect fifth', r: 'Two neighbours in one row, or the 5 stud', fx: 'Absorbs damage. While a red diamond is coming, it raises your shield.',
+      why: 'The upper note vibrates three times for every two of the lower. It sounds hollow and stable, neither major nor minor.', demo: [[0, [1, 5]]] },
+    { id: 'third', name: 'Mend', th: 'Third or sixth', r: 'Two touching cells, one above the other', fx: 'A small heal that fills the Duet bar a little.',
+      why: 'Thirds decide whether a chord sounds major or minor.', demo: [[0, [1, 3]], [1, [3, 5]]] },
+    { id: 'tritone', name: 'Shatter', th: 'Tritone', r: 'The red stud', fx: 'Breaks your rival’s ward and adds tension.',
+      why: 'It spans six semitones, exactly half an octave, and no interval in the scale is more restless.', demo: [[0, [7, 4]]] },
+    { id: 'second', name: 'Grit', th: 'Second or seventh', r: 'Two notes a step apart', fx: 'A scratch and a little tension.',
+      why: 'Close pitches beat against each other. That roughness is dissonance.', demo: [[0, [1, 2]]] },
+    { id: 'octave', name: 'Mirror', th: 'Octave', r: 'Both 2s or both 4s, one thumb each', fx: 'Reflects an attack that lands within a beat.',
+      why: 'Double the frequency and the ear hears the same note again.', demo: [[0, [2, 2]]] },
+    { id: 'veil', name: 'Veil', th: 'Mediant', r: 'iii', fx: 'The next hit against you is halved.',
+      why: 'iii sits between tonic and dominant and belongs fully to neither.', demo: [[0, [3, 5, 7]]] },
+    { id: 'siphon', name: 'Siphon', th: 'Submediant', r: 'vi, without a dominant before it', fx: 'A small bolt that heals you.',
+      why: 'vi is the relative minor: the same notes seen from their darker side.', demo: [[0, [6, 1, 3]]] },
+    { id: 'seventh', name: 'Seventh', th: 'Seventh chord', r: 'A triad gem plus the next cell in the chain', fx: 'More tension or more power from any chord.',
+      why: 'V7 contains the tritone, so it pulls home even harder than V.', demo: [[0, [5, 7, 2, 4]], [2, [1, 3, 5]]] },
+    { id: 'sus', name: 'Stasis', th: 'Suspension', r: 'Root, fourth, fifth together', fx: 'Adds tension and locks it: nobody else can take it for two beats.',
+      why: 'The fourth hangs where the third should be, waiting to fall.', demo: [[0, [5, 1, 2]], [2, [5, 7, 2]]] },
+    { id: 'steal', name: 'Stolen Cadence', th: 'Shared resolution', r: 'Resolve a dominant your rival played', fx: 'Fires the tension your rival built, back at them.',
+      why: 'Anyone can resolve a dominant, including the other player.', demo: null },
+  ] },
+];
+CP.SPELL = {};
+for (const g of CP.SPELLS) for (const s of g.list) CP.SPELL[s.id] = s;
+}

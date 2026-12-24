@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Counterpoint: a bard duelling game</title>
+<meta name="description" content="A first-person duelling game where your spells are real chords. Play it free in your browser, on a phone or a computer. No music knowledge needed.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a1a24">
+<link rel="canonical" href="https://nikkoong.github.io/counterpoint/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Counterpoint">
+<meta property="og:description" content="A first-person duelling game where your spells are real chords. Free, in your browser.">
+<meta property="og:url" content="https://nikkoong.github.io/counterpoint/">
+<meta property="og:image" content="https://nikkoong.github.io/counterpoint/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset="media/hero-tall.webp">
+    <img src="media/hero.webp" width="1920" height="1080" alt="Five animal bards in long coats stand on a round stage at sunset: a bear, a fox, an owl, a heron and a raven." fetchpriority="high">
+  </picture>
+  <nav aria-label="Page">
+    <a href="#trailer">Trailer</a><a href="#how">How to play</a><a href="#clips">Watch a duel</a><a href="#roads">The roads</a>
+  </nav>
+  <div class="heroin">
+    <h1>Counterpoint</h1>
+    <p>A duelling game where your spells are real chords. Take your lute, walk five roads, and win back the end of a stolen song.</p>
+    <div class="cta"><a class="play" href="play/">Play now</a><a class="ghost" href="#trailer">Watch the trailer</a></div>
+    <small>Free, in your browser, on a phone or a computer.</small>
+  </div>
+</header>
+
+<main id="main">
+<section class="band dark" id="trailer">
+  <div class="in">
+    <h2>The trailer</h2>
+    <video controls playsinline preload="none" poster="media/trailer-poster.jpg" width="1920" height="1080" aria-label="Counterpoint trailer, 52 seconds, with music"><source src="play/trailer.mp4" type="video/mp4"></video>
+    <p class="cap">52 seconds, all captured in the game. Turn the sound on.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="band bone">
+    <div class="in lead">
+      <h2>How to play</h2>
+      <p>A duel goes back and forth, eight beats at a time. The bar above your lute shows whose turn it is: gold is yours, red is theirs. When a ring closes on a button, that is the one to tap.</p>
+      <p>You don’t need to read music. The first road teaches all of this one step at a time, in small practice fights nobody can lose.</p>
+    </div>
+  </div>
+  <div class="band gold">
+    <div class="in">
+      <h3>On your turn, attack</h3>
+      <div class="three">
+        <figure><img src="media/turn-gather.webp" width="1040" height="1300" loading="lazy" alt="Pell the fox faces you. A white ring is closing on the green IV button."><figcaption><b>Start with green</b>The green chord, IV, starts an orb of power. Tap it as the ring closes.</figcaption></figure>
+        <figure><img src="media/turn-feed.webp" width="1040" height="1300" loading="lazy" alt="Three cells of the board are lit gold and a small gold ring is closing on one of them."><figcaption><b>Feed it notes</b>Lit cells fit the chord you just played. Each one you tap makes the attack stronger. You can skip them, or play up to four.</figcaption></figure>
+        <figure><img src="media/turn-fire.webp" width="1040" height="1300" loading="lazy" alt="The orb is large and glowing, and a ring is closing on the gold I button."><figcaption><b>Red, then gold</b>Red V sharpens the orb and gold I fires it. If there’s time left in your turn, go again. The second attack hits 25% harder.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="band red">
+    <div class="in">
+      <h3>On their turn, listen</h3>
+      <div class="three">
+        <figure><img src="media/foe-sing.webp" width="1040" height="1300" loading="lazy" alt="The bar is red and the chord buttons are faded. Teal rings are closing on two cells."><figcaption><b>Play along</b>Your chord buttons sleep. Tap each cell as its ring closes, and the Duet bar at the top fills up.</figcaption></figure>
+        <figure><img src="media/foe-shield.webp" width="1040" height="1300" loading="lazy" alt="A large green shield button has appeared over the board as a red diamond nears the white line."><figcaption><b>Raise your shield</b>When they play gold, a red diamond flies at you. Tap the shield as it lands and some of it flies back.</figcaption></figure>
+        <figure><img src="media/foe-steal.webp" width="1040" height="1300" loading="lazy" alt="The bar shows an empty dashed ring after a red chord, and the gold button is awake."><figcaption><b>Steal the ending</b>An empty ring after their red chord is a gap. Tap gold I there, before they do, and their attack is yours.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="band teal">
+    <div class="in duet">
+      <img src="media/duet.webp" width="1040" height="1300" loading="lazy" alt="A duet with Orsino the bear. Rings are closing on several cells at once.">
+      <div>
+        <h3>When the bar fills, play a duet</h3>
+        <p>You both stop fighting and play one tune together. Tap every ring as it closes. Play it well and it lands a big spell.</p>
+        <a class="play" href="play/">Try it yourself</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="clips">
+  <div class="in">
+    <h2>Watch a duel from your side</h2>
+    <p class="cap top">Four fights recorded in the game, seen through the player’s eyes. The white dots are taps.</p>
+    <div class="two">
+      <figure><video controls playsinline preload="none" poster="media/duel-pell.jpg" width="1280" height="720" aria-label="Duel with Pell"><source src="media/duel-pell.mp4" type="video/mp4"></video><figcaption><b>Attack, shield, steal</b>Two full turns against Pell, the fox who took the first verse.</figcaption></figure>
+      <figure><video controls playsinline preload="none" poster="media/duel-vesper.jpg" width="1280" height="720" aria-label="Duel with Vesper"><source src="media/duel-vesper.mp4" type="video/mp4"></video><figcaption><b>Steal from Vesper</b>She leaves an attack unfinished. Take it, block the next one, then answer with two of your own.</figcaption></figure>
+      <figure><video controls playsinline preload="none" poster="media/duel-orsino.jpg" width="1280" height="720" aria-label="Duet with Orsino"><source src="media/duel-orsino.mp4" type="video/mp4"></video><figcaption><b>A duet on the roofs</b>The Duet bar fills against Orsino, and the fight stops for a tune.</figcaption></figure>
+      <figure><video controls playsinline preload="none" poster="media/duel-umbral.jpg" width="1280" height="720" aria-label="Solo against Umbral"><source src="media/duel-umbral.mp4" type="video/mp4"></video><figcaption><b>A solo in the cathedral</b>Good timing charges a solo. For eight beats, every note you play strikes Umbral.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band bone" id="roads">
+  <div class="in">
+    <h2>Five roads to walk</h2>
+    <p class="intro">Every night the whole world sang one song, and its last note told the sun to go down. Then the ending was stolen. Four musicians took a verse each, and somebody has to go and win them back.</p>
+    <div class="roads">
+      <figure><img src="media/road-1.webp" width="1600" height="900" loading="lazy" alt="A winding path through green hills and tall flowers under a low orange sun."><figcaption><b>The Hedgerow Road</b>Where the sun has forgotten to set</figcaption></figure>
+      <figure><img src="media/road-2.webp" width="1600" height="900" loading="lazy" alt="A flooded opera house with rows of seats and red curtains."><figcaption><b>The Drowned Opera</b>Every seat taken by the tide</figcaption></figure>
+      <figure><img src="media/road-3.webp" width="1600" height="900" loading="lazy" alt="Copper rooftops and lit windows under a purple dusk."><figcaption><b>The Copper Roofs</b>A city that only sleeps in summer</figcaption></figure>
+      <figure><img src="media/road-4.webp" width="1600" height="900" loading="lazy" alt="A dark burning cathedral of pillars and organ pipes."><figcaption><b>The Cinder Cathedral</b>Built to hold one note for ever</figcaption></figure>
+      <figure><img src="media/road-5.webp" width="1600" height="900" loading="lazy" alt="White paper ruled with music lines and scattered notes."><figcaption><b>The Rest</b>The silence between two notes</figcaption></figure>
+    </div>
+    <h3>Along the way</h3>
+    <div class="two">
+      <figure><img src="media/way-train.webp" width="1600" height="900" loading="lazy" alt="Old Grumble the snail sits on a stump while a card explains how to add a note."><figcaption><b>Small creatures teach you to duel</b>Each one trains a single move before the first real fight.</figcaption></figure>
+      <figure><img src="media/way-gate.webp" width="1600" height="900" loading="lazy" alt="A gate strung like a harp blocks the road, with a card asking you to listen."><figcaption><b>Gates that listen</b>They hum a few chords. Work out the answer by ear and they open.</figcaption></figure>
+      <figure><img src="media/way-shrine.webp" width="1600" height="900" loading="lazy" alt="A shrine offers a choice of three relics."><figcaption><b>Relics that change how you play</b>There are 20 to find, plus five instruments and a luthier who improves your lute.</figcaption></figure>
+      <figure><img src="media/way-story.webp" width="1600" height="900" loading="lazy" alt="A storybook page over a scene of the road."><figcaption><b>A story told like a fairy tale</b>The book opens between roads, and everyone you beat has something to say.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band gold" id="know">
+  <div class="in">
+    <h2>Before you start</h2>
+    <dl>
+      <div><dt>Never played music?</dt><dd>Tap “New to music?” on the title screen. It takes about a minute, and you’ll have played Ode to Joy by the end.</dd></div>
+      <div><dt>On a phone</dt><dd>Tap cells for notes and round buttons for chords. On the road, your left thumb walks and your right thumb looks around. Check the silent switch.</dd></div>
+      <div><dt>On a keyboard</dt><dd><kbd>1</kbd> to <kbd>7</kbd> play chords. <kbd>Q</kbd> to <kbd>T</kbd> and <kbd>A</kbd> to <kbd>F</kbd> play notes. <kbd>B</kbd> raises the shield, <kbd>←</kbd> <kbd>→</kbd> step aside, <kbd>Enter</kbd> starts a solo. Walk with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>.</dd></div>
+      <div><dt>Headphones</dt><dd>They help a lot. Bluetooth ones can lag a little, and Settings has a timing slider for that.</dd></div>
+      <div><dt>Your progress</dt><dd>It saves in this browser on this device. There’s no account to make.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="band dark end">
+  <div class="in">
+    <h2>The sun is still up. Go and finish the song.</h2>
+    <a class="play" href="play/">Play Counterpoint</a>
+    <p><a href="https://nikkoong.github.io/">nikkoong.github.io</a><a href="https://github.com/nikkoong/counterpoint">Source on GitHub</a></p>
+  </div>
+</footer>
+<script>
+{ // Only one video plays at a time.
+  const all = [...document.querySelectorAll('video')];
+  for (const v of all) v.addEventListener('play', () => { for (const o of all) if (o !== v) o.pause(); });
+}
+</script>
+</body>
+</html>
